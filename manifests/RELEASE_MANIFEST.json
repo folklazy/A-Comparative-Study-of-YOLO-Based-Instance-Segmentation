@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "release_date": "2026-12-03",
+  "status": "RELEASE_V1",
+  "visibility": "public",
+  "project_hub": "https://github.com/folklazy/Human-Body-Extraction",
+  "weights_committed": false,
+  "raw_cctv_media_committed": false,
+  "private_webapp_code_mirrored": false,
+  "selected_end_to_end_stack": {
+    "stage_1_person_segmentation": {
+      "model_id": "YOLO26x-Seg",
+      "artifact_name": "yolo26x-seg.pt",
+      "sha256": "92b3de0065766a17180d6219858717dc9d03cdce8a3ca9576c97fd75aabb64f3",
+      "bytes": 142129861,
+      "inference_config": {
+        "imgsz": 640,
+        "conf": 0.25,
+        "iou": 0.7,
+        "max_det": 200,
+        "retina_masks": true,
+        "classes": [
+          0
+        ]
+      },
+      "selection_basis": "Highest MOTS20 Mask AP (60.373%) and Recall (84.629%) across 17 checkpoints; CCTV600 Box AP 67.201% with highest TP coverage (624/769 vs YOLOv9e 612/769)."
+    },
+    "stage_2_human_parsing": {
+      "model_id": "QANet_CIHP_HRNetW48_512x384",
+      "artifact_name": "weights_latest.pth",
+      "sha256": "cf7374ea109e05c18f06f9b6aa4747336914fa0523663b01cc771513c1cec365",
+      "bytes": 277950114,
+      "input_resolution_hw": [
+        512,
+        384
+      ],
+      "native_classes": 20,
+      "selection_basis": "Evaluated across 9 checkpoints on both CIHP VAL (5,000 images / 24,062 frozen YOLO26x ROIs: M2FP #1 at 75.02% Macro4 / 68.16% Native 20-class, QANet 72.10% / 64.87% & fastest at 73.20 ms/ROI) and CCTV600 (600 images / 763 frozen YOLO26x ROIs: M2FP drops to 42.07% under domain shift, while QANet achieves #1 Upper 62.93% and #1 Lower 55.98% IoU with #1 Precision across all 4 targets at 103.00 ms/ROI — ~39.5x faster than Sapiens2 1B at 4,068.98 ms/ROI; CCTV 90-image pilot excluded)."
+    },
+    "stage_3_clothing_color_web_live": {
+      "method_id": "M4_CATEGORY_LAB_PROTOTYPES_v1",
+      "env_value": "m4_lab",
+      "device": "CPU",
+      "artifact_name": "m4_category_lab_prototypes_v1.json",
+      "sha256": "a61547feb9aa5fef1ff9546a4078f2a97416498314def87381e2e8c2af893bad",
+      "bytes": 27132,
+      "selection_basis": "Highest CCIHP Macro-F1 (58.075%, Strict Acc 67.590%) with 2.34 ms/region (CCIHP) / 2.29 ms/region (CCTV600-first200) harmonized CPU latency (~6x faster than T4 MLP on CPU). Deployed on Web Platform since 2026-11-30 with reversible BODY_COLOR_METHOD switch; Observed Palette RGB/HEX + pixel fractions displayed separately."
+    },
+    "stage_3_clothing_color_benchmark_strict_acc_top1": {
+      "method_id": "T4_MLP_62_64_32_12_v1",
+      "env_value": "t4_mlp",
+      "device": "CPU (reversible rollback option on Web Platform)",
+      "artifact_name": "learned_color.pt",
+      "sha256": "4145b416f9020422e389210af6eab6adc6d92d6c37af6033f60ffc712969bfde",
+      "bytes": 30493,
+      "parameters": 6508,
+      "selection_basis": "Highest CCIHP Strict Accuracy (68.730%, Macro-F1 52.55%) in standalone 7-method Garment-Color-Extractor benchmark; harmonized CPU latency 13.65 ms (CCIHP) / 14.09 ms (CCTV600-first200)."
+    }
+  },
+  "curated_delivery_repositories": [
+    {
+      "id": 1,
+      "workstream": "YOLO Person Instance Segmentation",
+      "repo": "folklazy/YOLO-Instance-Segmentation",
+      "url": "https://github.com/folklazy/YOLO-Instance-Segmentation",
+      "visibility": "public",
+      "pinned_commit": "4014c7bd77ffd85c4919d832cc5e5e69278f6880",
+      "tracked_files": 83,
+      "status": "RELEASE_V1"
+    },
+    {
+      "id": 2,
+      "workstream": "Human Parsing",
+      "repo": "folklazy/Human-Parsing",
+      "url": "https://github.com/folklazy/Human-Parsing",
+      "visibility": "public",
+      "pinned_commit": "23a8330e14ae5544f8c05658b5094f9e1c240335",
+      "tracked_files": 71,
+      "status": "RELEASE_V1"
+    },
+    {
+      "id": 3,
+      "workstream": "Clothing Color Extraction",
+      "repo": "folklazy/Clothing-Color-Extraction",
+      "url": "https://github.com/folklazy/Clothing-Color-Extraction",
+      "visibility": "public",
+      "pinned_commit": "a4a2bf7472dc3c1638483fc678a6d74d05144cf4",
+      "tracked_files": 98,
+      "status": "RELEASE_V1"
+    },
+    {
+      "id": 4,
+      "workstream": "CCTV Ground-Truth Dataset (Spec, Schema & QA Only)",
+      "repo": "folklazy/CCTV-Ground-Truth-Dataset",
+      "url": "https://github.com/folklazy/CCTV-Ground-Truth-Dataset",
+      "visibility": "private",
+      "pinned_commit": "62fc350e78b9e48decdec175c25086f8a3a0452f",
+      "tracked_files": 71,
+      "status": "RELEASE_V1",
+      "privacy_note": "Private repository; excludes all raw CCTV images, videos, and per-image annotation payloads."
+    },
+    {
+      "id": 5,
+      "workstream": "Web Application + API + Database Platform",
+      "repo": "folklazy/Human-Body-Extraction-Web-Platform",
+      "url": "https://github.com/folklazy/Human-Body-Extraction-Web-Platform",
+      "visibility": "private",
+      "pinned_commit": "4900c5059f1a4fc9ba32b0cc0bfe928c7ef51aa1",
+      "tracked_files": 180,
+      "status": "RELEASE_V1",
+      "privacy_note": "Private repository; code is NOT mirrored into this public Final Delivery repository."
+    }
+  ],
+  "canonical_historical_sources": {
+    "Human_Parsing_CCTV600_Benchmark": {
+      "branch": "main",
+      "commit": "c9e63ac"
+    },
+    "Human_Parsing_Study": {
+      "branch": "feat/cctv-target-confusion",
+      "commit": "29f7030",
+      "note": "Pure CIHP VAL 5,000 canonical metrics, confusion plot & 8 pure-CIHP reports curated into #2 Human-Parsing (CCTV 90-image pilot excluded; full 1,504-file archive linked)."
+    },
+    "Garment-Color-Extractor": {
+      "main_commit": "4ecdbb5",
+      "timing_v2_branch": "study/color-timing-v2-20261201",
+      "timing_v2_commit": "f2caf4c"
+    },
+    "CCTV-Human-Parsing-600": {
+      "branch": "main",
+      "commit": "32a3dda3f727faf08af383f1f4bee6e6774171ca"
+    },
+    "CCTV_Dataset_Development": {
+      "branch": "main",
+      "commit": "388a1760b9db54a83641b00c53478826a194a59d"
+    },
+    "Body-Extraction-Human-WebApp": {
+      "branch": "main",
+      "commit": "5c6099f0332ca66b7f9db5aa25ca6965a9a2fc17"
+    }
+  },
+  "open_items_honest_disclosure": [
+    "Full end-to-end GPU FP16 / TensorRT / Triton quality parity validation across all routes",
+    "Additional M4 accuracy/load measurement on large-scale real CCTV imagery beyond CCIHP 614 oracle regions and single-file T4 verification",
+    "Raw company CCTV imagery remains strictly excluded from public repositories"
+  ]
+}

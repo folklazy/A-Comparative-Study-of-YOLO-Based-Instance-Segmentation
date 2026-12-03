@@ -1,0 +1,23 @@
+{
+  "curated_at_utc": "2026-12-03T04:30:56.632542+00:00",
+  "repository": "folklazy/A-Comparative-Study-of-YOLO-Based-Instance-Segmentation",
+  "visibility": "public",
+  "status": "RELEASE_V1",
+  "total_files": 14,
+  "private_webapp_code_mirrored": false,
+  "private_hosts_or_ips_present": false,
+  "model_weights_committed": false,
+  "raw_cctv_media_committed": false,
+  "secrets_present": false,
+  "original_sources_modified": false,
+  "measured_values_changed": false,
+  "inference_rerun": false,
+  "tests": [
+    {
+      "command": "pytest -q tests/test_release_manifest.py",
+      "result": "3 passed in 0.02s",
+      "passed": 3,
+      "failed": 0
+    }
+  ]
+}
